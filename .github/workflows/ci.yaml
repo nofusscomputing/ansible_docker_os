@@ -47,8 +47,6 @@ jobs:
       matrix:
         include:
           - base: "debian"
-            base_image_tag: "11"
-          - base: "debian"
             base_image_tag: "12"
           - base: "debian"
             base_image_tag: "13"

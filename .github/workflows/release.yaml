@@ -19,7 +19,7 @@ jobs:
       startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     outputs:
-      version-current: ${{ steps.version-current.outputs.value-out }}
+      # version-current: ${{ steps.version-current.outputs.value-out }}
       version-new: ${{ steps.version-new.outputs.value-out }}
     steps:
 
@@ -57,38 +57,38 @@ jobs:
           echo "value-out=$(cz version --project)" >> $GITHUB_OUTPUT
 
 
-      - name: Increment version with .cz.yaml
-        shell: bash
-        run: |
-          if [ "${{ inputs.CZ_PRE_RELEASE }}" != 'none' ]; then
+      # - name: Increment version with .cz.yaml
+      #   shell: bash
+      #   run: |
+      #     if [ "${{ inputs.CZ_PRE_RELEASE }}" != 'none' ]; then
 
-            if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
+      #       if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
 
-              echo "[debug] Pre-Release detected: ${{ inputs.CZ_PRE_RELEASE }}";
+      #         echo "[debug] Pre-Release detected: ${{ inputs.CZ_PRE_RELEASE }}";
 
-              export pre_release="--prerelease ${{ inputs.CZ_PRE_RELEASE }}";
+      #         export pre_release="--prerelease ${{ inputs.CZ_PRE_RELEASE }}";
 
-            fi;
+      #       fi;
 
-          fi;
+      #     fi;
 
-          if [ "${{ inputs.CZ_INCREMENT }}" != 'none' ]; then
+      #     if [ "${{ inputs.CZ_INCREMENT }}" != 'none' ]; then
 
-            if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
+      #       if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
 
-              echo "[debug] Pre-Release detected: ${{ inputs.CZ_INCREMENT }}";
+      #         echo "[debug] Pre-Release detected: ${{ inputs.CZ_INCREMENT }}";
 
-              export increment="--increment ${{ inputs.CZ_INCREMENT }}";
+      #         export increment="--increment ${{ inputs.CZ_INCREMENT }}";
 
-            fi;
+      #       fi;
 
-          fi;
+      #     fi;
 
-          cz bump \
-            --files-only \
-            ${pre_release} \
-            ${increment} \
-            --yes;
+      #     cz bump \
+      #       --files-only \
+      #       ${pre_release} \
+      #       ${increment} \
+      #       --yes;
 
 
       - name: Fetch Current Version

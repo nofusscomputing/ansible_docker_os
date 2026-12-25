@@ -57,6 +57,8 @@ jobs:
             base_image_tag: "20.04"
           - base: "ubuntu"
             base_image_tag: "22.04"
+          - base: "ubuntu"
+            base_image_tag: "24.04"
       fail-fast: false
       
     with:

@@ -47,18 +47,14 @@ jobs:
       matrix:
         include:
           - base: "debian"
-            base_image_tag: "10"
-          - base: "debian"
-            base_image_tag: "11"
-          - base: "debian"
             base_image_tag: "12"
+          - base: "debian"
+            base_image_tag: "13"
 
           - base: "ubuntu"
-            base_image_tag: "18.04"
-          - base: "ubuntu"
-            base_image_tag: "20.04"
-          - base: "ubuntu"
             base_image_tag: "22.04"
+          - base: "ubuntu"
+            base_image_tag: "24.04"
       fail-fast: false
       
     with:

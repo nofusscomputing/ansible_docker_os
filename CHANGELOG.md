@@ -1,3 +1,9 @@
+## 0.2.6 (2026-12-25)
+
+### Fixes
+
+- create gh release on tag
+
 ## 0.2.5 (2026-12-25)
 
 ### Fixes

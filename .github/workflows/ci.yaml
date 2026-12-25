@@ -45,7 +45,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        include:
+        include: &sharedmatrixversions
           - base: "debian"
             base_image_tag: "12"
           - base: "debian"
@@ -88,20 +88,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        include:
-          - base: "debian"
-            base_image_tag: "10"
-          - base: "debian"
-            base_image_tag: "11"
-          - base: "debian"
-            base_image_tag: "12"
-
-          - base: "ubuntu"
-            base_image_tag: "18.04"
-          - base: "ubuntu"
-            base_image_tag: "20.04"
-          - base: "ubuntu"
-            base_image_tag: "22.04"
+        include: *sharedmatrixversions
       fail-fast: false
 
     with:
@@ -131,20 +118,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        include:
-          - base: "debian"
-            base_image_tag: "10"
-          - base: "debian"
-            base_image_tag: "11"
-          - base: "debian"
-            base_image_tag: "12"
-
-          - base: "ubuntu"
-            base_image_tag: "18.04"
-          - base: "ubuntu"
-            base_image_tag: "20.04"
-          - base: "ubuntu"
-            base_image_tag: "22.04"
+        include: *sharedmatrixversions
       fail-fast: false
     with:
       DOCKER_BUILD_IMAGE_NAME: "nofusscomputing/centurion-erp"

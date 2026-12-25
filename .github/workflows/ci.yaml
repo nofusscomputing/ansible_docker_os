@@ -120,7 +120,7 @@ jobs:
         include: *sharedmatrixversions
       fail-fast: false
     with:
-      DOCKER_BUILD_IMAGE_NAME: "nofusscomputingansible-docker-os"
+      DOCKER_BUILD_IMAGE_NAME: "nofusscomputing/ansible-docker-os"
       DOCKER_BUILD_IMAGE_TAG:  |
         dev-${{ matrix.base }}-${{ matrix.base_image_tag }}
         ${{ github.ref_name }}-${{ matrix.base }}-${{ matrix.base_image_tag }}

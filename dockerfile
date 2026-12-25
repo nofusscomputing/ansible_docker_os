@@ -1,9 +1,11 @@
-ARG BASE_IMAGE_TAG=11
+ARG BASE_IMAGE_TAG=12
 ARG BASE_IMAGE=debian
 
 
 FROM $BASE_IMAGE:$BASE_IMAGE_TAG
 
+ARG BASE_IMAGE_TAG
+ARG BASE_IMAGE
 
 ENV BASE_IMAGE=$BASE_IMAGE
 ENV BASE_IMAGE_TAG=$BASE_IMAGE_TAG
@@ -11,21 +13,38 @@ ENV BASE_IMAGE_TAG=$BASE_IMAGE_TAG
 ENV DEBIAN_FRONTEND=noninteractive
 
 
-# This block for debian, to fix missing ldconfig during apt operations.
-# Discovered problem with debian:11
-RUN if [ "0$BASE_IMAGE" == '0debian' ]; then \
-  apt update; \
-  apt-get download libc-bin; \
-  dpkg --extract ./libc-bin_*.deb ./deb; \
-  rm libc-bin_*.deb; \
-  cp ./deb/sbin/ldconfig /sbin/; \
-  rm -Rf ./deb; \
-  apt-get install --reinstall libc-bin; \
+# This block for debian. Corrects apt deb locations.
+# Discovered problem with debian:11 debian:12
+RUN if \
+        [ "0$BASE_IMAGE" = '0debian' ] \
+        && { \
+            [ "0$BASE_IMAGE_TAG" = '010' ] \
+            || [ "0$BASE_IMAGE_TAG" = '011' ]; \
+        }; \
+    then \
+    #
+    # SoF Debian 11 apt repo issue
+    #
+    printf '%s\n' \
+      'deb http://archive.debian.org/debian bullseye main' \
+      'deb http://archive.debian.org/debian-security bullseye-security main' \
+      'deb http://archive.debian.org/debian bullseye-updates main' \
+      > /etc/apt/sources.list; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/*; \
+    apt-get -o Acquire::Check-Valid-Until=false update; \
+    \
+    cat /etc/apt/sources.list; \
+    grep -R -n 'deb.debian.org\|security.debian.org\|archive.debian.org' /etc/apt/; \
+    #
+    # EoF Debian 11 apt repo issue
+    #
   fi;
 
 
-RUN apt update \
-  && apt-get install -y --no-install-recommends \
+RUN apt update; \
+    apt upgrade -y; \
+  apt-get install -y --no-install-recommends \
     systemd \
     openssh-server \
     avahi-daemon \
@@ -50,7 +69,7 @@ RUN apt update \
 
 
 # Configure SSH server
-RUN mkdir /var/run/sshd \
+RUN mkdir -p /var/run/sshd \
   && echo 'root:admin' | chpasswd \
   && sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config \
   && echo "PermitEmptyPasswords yes" >> /etc/ssh/sshd_config \

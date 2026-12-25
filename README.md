@@ -5,7 +5,9 @@
 
 <br>
 
-![Project Status - Active](https://img.shields.io/badge/Project%20Status-Active-green?logo=gitlab&style=plastic) 
+![Project Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnofusscomputing%2Fcenturion_erp%2Frefs%2Fheads%2Fdevelopment%2F.centurion%2Fproject_status.json)
+
+[![Docker Pulls](https://img.shields.io/docker/pulls/nofusscomputing/ansible-docker-os?style=plastic&logo=docker&color=0db7ed)](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
 <br>
 
@@ -18,20 +20,20 @@
 
 <br>
 
-This project is hosted on [Gitlab](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os) and has a read-only copy hosted on [Github](https://github.com/NoFussComputing/ansible_docker_os).
+This project is hosted on our [Gitea](https://nofusscomputing.com/git/docker/ansible_docker_os) instance and has read-only mirrors on [Github](https://github.com/NoFussComputing/ansible_docker_os) and [Gitlab](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os).
 
 
 ----
 
 **Stable Branch**
 
-![Gitlab build status - stable](https://img.shields.io/badge/dynamic/json?color=ff782e&label=Build&query=0.status&url=https%3A%2F%2Fgitlab.com%2Fapi%2Fv4%2Fprojects%2F47330754%2Fpipelines%3Fref%3Dmaster&logo=gitlab&style=plastic) ![branch release version](https://img.shields.io/badge/dynamic/yaml?color=ff782e&logo=gitlab&style=plastic&label=Release&query=%24.commitizen.version&url=https%3A//gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os%2F-%2Fraw%2Fmaster%2F.cz.yaml) 
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/nofusscomputing/ansible_docker_os/ci.yaml?branch=master&style=plastic&logo=github&label=Build&color=%23000)
 
 ----
 
 **Development Branch** 
 
-![Gitlab build status - development](https://img.shields.io/badge/dynamic/json?color=ff782e&label=Build&query=0.status&url=https%3A%2F%2Fgitlab.com%2Fapi%2Fv4%2Fprojects%2F47330754%2Fpipelines%3Fref%3Ddevelopment&logo=gitlab&style=plastic) ![branch release version](https://img.shields.io/badge/dynamic/yaml?color=ff782e&logo=gitlab&style=plastic&label=Release&query=%24.commitizen.version&url=https%3A//gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os%2F-%2Fraw%2Fdevelopment%2F.cz.yaml)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/nofusscomputing/ansible_docker_os/ci.yaml?branch=development&style=plastic&logo=github&label=Build&color=%23000)
 
 ----
 <br>
@@ -40,9 +42,9 @@ This project is hosted on [Gitlab](https://gitlab.com/nofusscomputing/projects/a
 
 links:
 
-- [Issues](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os/-/issues)
+- [Issues](hhttps://nofusscomputing.com/git/docker/ansible_docker_os/issues)
 
-- [Merge Requests (Pull Requests)](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os/-/merge_requests)
+- [Merge Requests (Pull Requests)](https://nofusscomputing.com/git/docker/ansible_docker_os/pulls)
 
 
 
@@ -61,6 +63,7 @@ Use cases include and not limited to:
 
 These containers are deployed to [Docker Hub](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
+
 ### Container Tags
 
 These images are tagged using the following format: `{release}-{operating system}-{operating system major release version}`
@@ -77,7 +80,7 @@ Pull the container with `docker pull nofusscomputing/ansible-docker-os:{containe
 
 
 ## Contributing
-All contributions for this project must conducted from [Gitlab](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os).
+All contributions for this project must conducted from our [Gitea](hhttps://nofusscomputing.com/git/docker/ansible_docker_os/issues) instance.
 
 For further details on contributing please refer to the [contribution guide](CONTRIBUTING.md).
 

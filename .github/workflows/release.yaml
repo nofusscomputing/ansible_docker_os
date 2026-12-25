@@ -9,6 +9,11 @@ on:
       - '*'
 
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+
 jobs:
 
   changelog:

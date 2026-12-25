@@ -63,6 +63,7 @@ Use cases include and not limited to:
 
 These containers are deployed to [Docker Hub](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
+
 ### Container Tags
 
 These images are tagged using the following format: `{release}-{operating system}-{operating system major release version}`
@@ -79,7 +80,7 @@ Pull the container with `docker pull nofusscomputing/ansible-docker-os:{containe
 
 
 ## Contributing
-All contributions for this project must conducted from [Gitlab](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os).
+All contributions for this project must conducted from our [Gitea](hhttps://nofusscomputing.com/git/docker/ansible_docker_os/issues) instance.
 
 For further details on contributing please refer to the [contribution guide](CONTRIBUTING.md).
 

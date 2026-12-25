@@ -1,0 +1,178 @@
+---
+
+name: 'Release'
+
+
+on:
+  workflow_call:
+    inputs:
+      CZ_PRE_RELEASE:
+        default: none
+        required: false
+        description: Create Pre-Release {alpha,beta,rc,none}
+        type: string
+      CZ_INCREMENT:
+        default: none
+        required: false
+        description: Type of increment to conduct {MAJOR,MINOR,PATCH,none}
+        type: string
+    secrets:
+      WORKFLOW_TOKEN:
+        description: Token used to create the tag (required to trigger 'tag' workflow)
+        required: true
+
+
+jobs:
+
+  changelog:
+    name: 'Generate Changelog'
+    if: >-
+      github.event.commits[0].author.name != 'nfc-bot'
+        &&
+      startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    outputs:
+      version-current: ${{ steps.version-current.outputs.value-out }}
+      version-new: ${{ steps.version-new.outputs.value-out }}
+    steps:
+
+
+      - name: Checkout Code - ${{ github.ref_name }} Branch
+        if: ${{ github.ref_name == 'master' }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ secrets.WORKFLOW_TOKEN }}
+          ref: development
+
+
+      - name: Checkout Code  - ${{ github.ref_name }} Branch
+        if: ${{ github.ref_name != 'master' }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ secrets.WORKFLOW_TOKEN }}
+          ref: ${{ github.ref_name }}
+
+
+      - name: Install Commitizen
+        shell: bash
+        run: |
+          pip install \
+            commitizen==3.28.0
+
+
+      - name: Fetch Current Version
+        id: version-current
+        run: |
+          echo "value-out=$(cz version --project)" >> $GITHUB_OUTPUT
+
+
+      - name: Increment version with .cz.yaml
+        shell: bash
+        run: |
+          if [ "${{ inputs.CZ_PRE_RELEASE }}" != 'none' ]; then
+
+            if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
+
+              echo "[debug] Pre-Release detected: ${{ inputs.CZ_PRE_RELEASE }}";
+
+              export pre_release="--prerelease ${{ inputs.CZ_PRE_RELEASE }}";
+
+            fi;
+
+          fi;
+
+          if [ "${{ inputs.CZ_INCREMENT }}" != 'none' ]; then
+
+            if [ "0${{ inputs.CZ_PRE_RELEASE }}" != '0' ]; then
+
+              echo "[debug] Pre-Release detected: ${{ inputs.CZ_INCREMENT }}";
+
+              export increment="--increment ${{ inputs.CZ_INCREMENT }}";
+
+            fi;
+
+          fi;
+
+          cz bump \
+            --files-only \
+            ${pre_release} \
+            ${increment} \
+            --yes;
+
+
+      - name: Fetch Current Version
+        id: version-new
+        run: |
+          echo "value-out=$(cz version --project)" >> $GITHUB_OUTPUT
+
+
+      - name: ls
+        if: ${{ github.ref_name != 'master' }}
+        shell: bash
+        run: |
+          ls -la
+
+
+      - name: Update Changelog
+        shell: bash
+        run: |
+          cz changelog --dry-run --incremental --unreleased-version "${{ steps.version-new.outputs.value-out }}" > changelog-release.md
+
+
+      - name: Update Changelog
+        shell: bash
+        run: |
+          cz changelog --unreleased-version "${{ steps.version-new.outputs.value-out }}"
+
+
+      - name: Upload Release Changelog
+        if: ${{ steps.version-new.outputs.value-out }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: changelog-release
+          path: changelog-release.md
+
+
+
+  release:
+    needs:
+      - changelog
+    name: Release
+    if: >-
+      github.event.commits[0].author.name != 'nfc-bot'
+        &&
+      startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Download Release Changelog
+        uses: actions/download-artifact@v4
+        with:
+          name: changelog-release
+
+
+      - name: Create Draft GH Release - master Branch
+        if: ${{ inputs.CZ_PRE_RELEASE == 'none' || github.ref_name == 'master' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          body_path: changelog-release.md
+          make_latest: true
+          prerelease: false
+          draft: true
+
+
+      - name: Create Draft GH Release - Other Branches
+        if: ${{ inputs.CZ_PRE_RELEASE != 'none' && github.ref_name != 'master' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          body_path: changelog-release.md
+          draft: true
+          prerelease: true

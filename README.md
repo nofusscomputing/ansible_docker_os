@@ -7,7 +7,7 @@
 
 ![Project Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnofusscomputing%2Fcenturion_erp%2Frefs%2Fheads%2Fdevelopment%2F.centurion%2Fproject_status.json)
 
-![GitHub Release](https://img.shields.io/github/v/release/nofusscomputing/ansible_docker_os?sort=date&style=plastic&logo=github&label=Release&color=000) [![Docker Pulls](https://img.shields.io/docker/pulls/nofusscomputing/ansible-docker-os?style=plastic&logo=docker&color=0db7ed)](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
+[![Docker Pulls](https://img.shields.io/docker/pulls/nofusscomputing/ansible-docker-os?style=plastic&logo=docker&color=0db7ed)](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
 <br>
 

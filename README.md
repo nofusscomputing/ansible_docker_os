@@ -7,7 +7,7 @@
 
 ![Project Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnofusscomputing%2Fcenturion_erp%2Frefs%2Fheads%2Fdevelopment%2F.centurion%2Fproject_status.json)
 
-![GitHub Release](https://img.shields.io/github/v/release/nofusscomputing/ansible_docker_os?sort=date&style=plastic&logo=github&label=Release&color=000) [![Docker Pulls](https://img.shields.io/docker/pulls/nofusscomputing/ansible-docker-os?style=plastic&logo=docker&color=0db7ed)](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
+[![Docker Pulls](https://img.shields.io/docker/pulls/nofusscomputing/ansible-docker-os?style=plastic&logo=docker&color=0db7ed)](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
 <br>
 
@@ -63,6 +63,7 @@ Use cases include and not limited to:
 
 These containers are deployed to [Docker Hub](https://hub.docker.com/r/nofusscomputing/ansible-docker-os)
 
+
 ### Container Tags
 
 These images are tagged using the following format: `{release}-{operating system}-{operating system major release version}`
@@ -79,7 +80,7 @@ Pull the container with `docker pull nofusscomputing/ansible-docker-os:{containe
 
 
 ## Contributing
-All contributions for this project must conducted from [Gitlab](https://gitlab.com/nofusscomputing/projects/ansible/ansible_docker_os).
+All contributions for this project must conducted from our [Gitea](hhttps://nofusscomputing.com/git/docker/ansible_docker_os/issues) instance.
 
 For further details on contributing please refer to the [contribution guide](CONTRIBUTING.md).
 

@@ -4,22 +4,9 @@ name: 'Release'
 
 
 on:
-  workflow_call:
-    inputs:
-      CZ_PRE_RELEASE:
-        default: none
-        required: false
-        description: Create Pre-Release {alpha,beta,rc,none}
-        type: string
-      CZ_INCREMENT:
-        default: none
-        required: false
-        description: Type of increment to conduct {MAJOR,MINOR,PATCH,none}
-        type: string
-    secrets:
-      WORKFLOW_TOKEN:
-        description: Token used to create the tag (required to trigger 'tag' workflow)
-        required: true
+  push:
+    tags:
+      - '*'
 
 
 jobs:

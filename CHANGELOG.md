@@ -1,3 +1,9 @@
+## 0.2.2 (2026-12-25)
+
+### Fixes
+
+- correct all ci docker builds to current vers
+
 ## 0.2.1 (2026-12-25)
 
 ### Fixes

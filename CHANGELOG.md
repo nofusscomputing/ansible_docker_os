@@ -1,3 +1,9 @@
+## 0.2.3 (2026-12-25)
+
+### Fixes
+
+- remove tag with trailing quote
+
 ## 0.2.2 (2026-12-25)
 
 ### Fixes

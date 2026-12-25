@@ -107,7 +107,9 @@ jobs:
       - name: Update Changelog
         shell: bash
         run: |
-          cz changelog --dry-run --incremental --unreleased-version "${{ steps.version-new.outputs.value-out }}" > changelog-release.md
+          # cz changelog --dry-run --incremental --unreleased-version "${{ steps.version-new.outputs.value-out }}" > changelog-release.md
+
+          cz changelog --dry-run "${{ steps.version-new.outputs.value-out }}" > changelog-release.md;
 
 
       - name: Update Changelog

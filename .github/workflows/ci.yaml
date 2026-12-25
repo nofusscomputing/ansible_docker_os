@@ -52,6 +52,8 @@ jobs:
             base_image_tag: "11"
           - base: "debian"
             base_image_tag: "12"
+          - base: "debian"
+            base_image_tag: "13"
 
           - base: "ubuntu"
             base_image_tag: "18.04"

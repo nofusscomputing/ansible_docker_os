@@ -71,7 +71,6 @@ jobs:
       DOCKER_PUBLISH_PASSWORD: ${{ secrets.NFC_DOCKERHUB_TOKEN }}
 
 
-
   docker_dev:
     name: 'Docker'
     if: >-

@@ -69,7 +69,7 @@ RUN apt update; \
 
 
 # Configure SSH server
-RUN mkdir /var/run/sshd \
+RUN mkdir -p /var/run/sshd \
   && echo 'root:admin' | chpasswd \
   && sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config \
   && echo "PermitEmptyPasswords yes" >> /etc/ssh/sshd_config \

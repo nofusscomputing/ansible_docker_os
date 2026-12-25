@@ -1,3 +1,9 @@
+## 0.2.7 (2026-12-25)
+
+### Fixes
+
+- dont incr ver from changelog
+
 ## 0.2.6 (2026-12-25)
 
 ### Fixes

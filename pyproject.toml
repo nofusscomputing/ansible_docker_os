@@ -1,6 +1,6 @@
 [project]
 name = 'ansible_docker_os'
-version = "0.2.6"
+version = "0.2.7"
 
 
 [tool.commitizen]
